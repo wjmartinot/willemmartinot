@@ -155,7 +155,7 @@
 </head>
 <body>
 
-  <section class="hero-section">
+  <section class="hero-section hero-section--event-city">
     <header class="hero-header">
   <div class="hero-header__logo">
     <a href="/en/" aria-label="Willem Martinot Fotografie — home">
@@ -233,27 +233,32 @@
       </button>
       <button type="button" class="hero-slider__btn hero-slider__btn--next" aria-label="Next slide">&#8594;</button>
     </section>
-    <div class="hero-cue">
-      <p class="hero-cue__tagline">Business photographer<br>The Hague · Amsterdam · Rotterdam</p>
-      <a href="#offerte" class="btn-outline btn-outline--hero">Request a quote</a>
-      <button class="hero-scroll"
-              aria-label="Scroll down"
-              onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
-        <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
-          <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
-        </svg>
-      </button>
+    <div class="hero-opening">
+      <h1 class="hero-opening__title">Business Photographer The&nbsp;Hague</h1>
+      <p class="hero-opening__lead">Business photographer The Hague for authentic corporate reports and image libraries on location. For companies, government and institutions across the Randstad. Request a quote.</p>
+      <a href="#offerte" class="btn-outline btn-outline--hero hero-opening__cta">Request a quote</a>
     </div>
+    <button class="hero-scroll hero-scroll--event-city"
+            aria-label="Scroll to content"
+            onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
+        <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
+      </svg>
+    </button>
+
   </section>
 
   <main>
     <section class="section intro main-content">
       <div class="container">
-        <h1 class="intro__h1">Business photographer The Hague</h1>
-        <p class="intro__subtitle">Commercial photography for corporate reports, branding and communications, with quality and consistency</p>
-        <p>As a business photographer in The Hague I create images that strengthen your brand: on-location reports in offices, labs or production, and branding for websites, campaigns and annual reports. The photography is clear, timeless and ready for communications.</p>
-        <p>In The Hague I regularly photograph architecture studios, labs, city-centre offices and international organisations — as well as productions across the Randstad. On location I work with compact setups so the working day is disrupted as little as possible.</p>
-        <a href="#offerte" class="btn-outline">Request a quote</a>
+        <img src="/images/site/willem-martinot-fotograaf-den-haag.jpg"
+             alt="Willem Martinot – business photographer The Hague"
+             width="152" height="152"
+             loading="eager"
+             decoding="async"
+             class="intro__avatar">
+        <p>I am Willem Martinot, business photographer in The Hague. Strong corporate communications depend on credible imagery — not stock photos, but professional photography of your people, workplace and craft.</p>
+        <p>Whether you need a complete image library for a new website, visuals for the annual report or employer branding content: I work with a compact lighting and camera setup so the working day continues in the office, lab or on the shop floor.</p>
       </div>
     </section>
 

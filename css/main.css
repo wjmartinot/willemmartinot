@@ -1194,6 +1194,24 @@ body:has(.page-header--portrait-cta) .section.intro .container {
   padding-bottom: 16px;
 }
 
+/* Corporate/LinkedIn avatar intro → first prose panel: same tight gap as events */
+.section.intro.main-content:has(+ .content-section--prose) {
+  padding-bottom: 16px;
+}
+
+.section.intro.main-content:has(+ .content-section--prose) p:last-child {
+  margin-bottom: 0;
+}
+
+.section.intro.main-content + .content-section--prose {
+  padding-top: 16px;
+}
+
+.section.intro.main-content + .content-section--prose > .event-panel:first-child,
+.section.intro.main-content + .content-section--prose > .corporate-inline-row:first-child {
+  margin-top: 0;
+}
+
 .clients--event-city {
   padding-top: 8px;
   border-top: none;

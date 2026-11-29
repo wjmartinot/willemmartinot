@@ -184,7 +184,7 @@
 </head>
 <body>
 
-  <section class="hero-section">
+  <section class="hero-section hero-section--event-city">
     <header class="hero-header">
   <div class="hero-header__logo">
     <a href="/" aria-label="Willem Martinot Fotografie — home">
@@ -262,27 +262,32 @@
       </button>
       <button type="button" class="hero-slider__btn hero-slider__btn--next" aria-label="Volgende slide">&#8594;</button>
     </section>
-    <div class="hero-cue">
-      <p class="hero-cue__tagline">Bedrijfsfotograaf<br>Den Haag · Amsterdam · Rotterdam</p>
-      <a href="#offerte" class="btn-outline btn-outline--hero">Vraag offerte aan</a>
-      <button class="hero-scroll"
-              aria-label="Scroll naar beneden"
-              onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
-        <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
-          <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
-        </svg>
-      </button>
+    <div class="hero-opening">
+      <h1 class="hero-opening__title">Bedrijfsfotograaf Rotterdam</h1>
+      <p class="hero-opening__lead">Bedrijfsfotograaf Rotterdam voor reportages, branding en jaarverslagen. Helder, bruikbaar beeld op locatie in de Rijnmond — zonder omwegen. Vraag direct een offerte aan.</p>
+      <a href="#offerte" class="btn-outline btn-outline--hero hero-opening__cta">Vraag offerte aan</a>
     </div>
+    <button class="hero-scroll hero-scroll--event-city"
+            aria-label="Scroll naar content"
+            onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
+        <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
+      </svg>
+    </button>
+
   </section>
 
   <main>
     <section class="section intro main-content">
       <div class="container">
-                <h1 class="intro__h1">Bedrijfsfotograaf Rotterdam</h1>
-        <p class="intro__subtitle">Zakelijke fotografie die doet wat het moet: duidelijk, bruikbaar, snel geregeld</p>
-        <p>Als bedrijfsfotograaf in Rotterdam maak ik fotografie die meteen werkt: reportages op de werkvloer, branding voor site en campagne, beelden voor jaarverslagen. Geen omwegen — heldere shots die communicatie versterken.</p>
+        <img src="/images/site/willem-martinot-fotograaf-den-haag.jpg"
+             alt="Willem Martinot – bedrijfsfotograaf Rotterdam"
+             width="152" height="152"
+             loading="eager"
+             decoding="async"
+             class="intro__avatar">
+        <p>Ik ben Willem Martinot, bedrijfsfotograaf in Rotterdam voor organisaties die fotografie nodig hebben die meteen werkt: reportages op de werkvloer, branding voor site en campagne, beelden voor jaarverslagen.</p>
         <p>Opdrachten spelen zich af op kantoren aan de Kop van Zuid, in labs, haven- en productieomgevingen en bij organisaties in de Rijnmond. Compacte belichting, korte lijnen, minimale verstoring van de werkdag. Mijn studio staat in Den Haag; in Rotterdam fotografeer ik op locatie.</p>
-        <a href="#offerte" class="btn-outline">Vraag offerte aan</a>
       </div>
     </section>
 

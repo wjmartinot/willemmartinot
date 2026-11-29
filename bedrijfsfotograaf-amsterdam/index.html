@@ -184,7 +184,7 @@
 </head>
 <body>
 
-  <section class="hero-section">
+  <section class="hero-section hero-section--event-city">
     <header class="hero-header">
   <div class="hero-header__logo">
     <a href="/" aria-label="Willem Martinot Fotografie — home">
@@ -262,27 +262,32 @@
       </button>
       <button type="button" class="hero-slider__btn hero-slider__btn--next" aria-label="Volgende slide">&#8594;</button>
     </section>
-    <div class="hero-cue">
-      <p class="hero-cue__tagline">Bedrijfsfotograaf<br>Den Haag · Amsterdam · Rotterdam</p>
-      <a href="#offerte" class="btn-outline btn-outline--hero">Vraag offerte aan</a>
-      <button class="hero-scroll"
-              aria-label="Scroll naar beneden"
-              onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
-        <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
-          <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
-        </svg>
-      </button>
+    <div class="hero-opening">
+      <h1 class="hero-opening__title">Bedrijfsfotograaf Amsterdam</h1>
+      <p class="hero-opening__lead">Bedrijfsfotograaf Amsterdam voor reportages, branding en employer branding. Beeld met karakter voor websites, campagnes en jaarverslagen — op locatie in de Metropoolregio. Vraag direct een offerte aan.</p>
+      <a href="#offerte" class="btn-outline btn-outline--hero hero-opening__cta">Vraag offerte aan</a>
     </div>
+    <button class="hero-scroll hero-scroll--event-city"
+            aria-label="Scroll naar content"
+            onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
+        <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
+      </svg>
+    </button>
+
   </section>
 
   <main>
     <section class="section intro main-content">
       <div class="container">
-                <h1 class="intro__h1">Bedrijfsfotograaf Amsterdam</h1>
-        <p class="intro__subtitle">Beeld dat merk, sfeer en mensen in één frame laat spreken</p>
-        <p>In Amsterdam werk ik als bedrijfsfotograaf aan fotografie met karakter: reportages op kantoor of in productie, en branding die websites, campagnes en jaarverslagen een herkenbaar gezicht geeft. Licht, sfeer en compositie staan voorop — zonder opsmuk.</p>
+        <img src="/images/site/willem-martinot-fotograaf-den-haag.jpg"
+             alt="Willem Martinot – bedrijfsfotograaf Amsterdam"
+             width="152" height="152"
+             loading="eager"
+             decoding="async"
+             class="intro__avatar">
+        <p>Ik ben Willem Martinot, bedrijfsfotograaf in Amsterdam voor scale-ups, agencies, labs en grotere organisaties. Ik maak fotografie met karakter: reportages op kantoor of in productie, en branding die websites, campagnes en jaarverslagen een herkenbaar gezicht geeft.</p>
         <p>Van Zuidas-kantoren tot labs en creatieve bureaus in de Metropoolregio: ik schiet op locatie met lichte setups, zodat teams gewoon doorwerken. Studio en nabewerking zitten in Den Haag; voor Amsterdamse producties kom ik naar jullie toe.</p>
-        <a href="#offerte" class="btn-outline">Vraag offerte aan</a>
       </div>
     </section>
 

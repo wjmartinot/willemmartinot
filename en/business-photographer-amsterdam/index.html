@@ -155,7 +155,7 @@
 </head>
 <body>
 
-  <section class="hero-section">
+  <section class="hero-section hero-section--event-city">
     <header class="hero-header">
   <div class="hero-header__logo">
     <a href="/en/" aria-label="Willem Martinot Fotografie — home">
@@ -233,27 +233,32 @@
       </button>
       <button type="button" class="hero-slider__btn hero-slider__btn--next" aria-label="Next slide">&#8594;</button>
     </section>
-    <div class="hero-cue">
-      <p class="hero-cue__tagline">Business photographer<br>The Hague · Amsterdam · Rotterdam</p>
-      <a href="#offerte" class="btn-outline btn-outline--hero">Request a quote</a>
-      <button class="hero-scroll"
-              aria-label="Scroll down"
-              onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
-        <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
-          <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
-        </svg>
-      </button>
+    <div class="hero-opening">
+      <h1 class="hero-opening__title">Business Photographer Amsterdam</h1>
+      <p class="hero-opening__lead">Business photographer Amsterdam for corporate reports, branding and employer branding. Clear, timeless imagery on location across the metropolitan region. Request a quote.</p>
+      <a href="#offerte" class="btn-outline btn-outline--hero hero-opening__cta">Request a quote</a>
     </div>
+    <button class="hero-scroll hero-scroll--event-city"
+            aria-label="Scroll to content"
+            onclick="document.querySelector('.main-content').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 32 32" aria-hidden="true" width="32" height="32">
+        <path d="M9.5 12L16 19l6.5-7H24v1.5L16 22 8 13.5V12h1.5z" fill="white"/>
+      </svg>
+    </button>
+
   </section>
 
   <main>
     <section class="section intro main-content">
       <div class="container">
-        <h1 class="intro__h1">Business photographer Amsterdam</h1>
-        <p class="intro__subtitle">Commercial photography for corporate reports, branding and communications, with quality and consistency</p>
-        <p>As a business photographer in Amsterdam I create images that strengthen your brand: on-location reports in offices, labs or production, and branding for websites, campaigns and annual reports. The photography is clear, timeless and ready for communications.</p>
+        <img src="/images/site/willem-martinot-fotograaf-den-haag.jpg"
+             alt="Willem Martinot – business photographer Amsterdam"
+             width="152" height="152"
+             loading="eager"
+             decoding="async"
+             class="intro__avatar">
+        <p>I am Willem Martinot, business photographer in Amsterdam for scale-ups, agencies, labs and larger organisations. I create images that strengthen your brand: on-location reports in offices, labs or production, and branding for websites, campaigns and annual reports.</p>
         <p>In Amsterdam I regularly photograph offices in the Zuidas, labs, creative agencies and organisations across the metropolitan region — as well as productions across the Randstad. On location I work with compact setups so the working day is disrupted as little as possible. My studio is in The Hague.</p>
-        <a href="#offerte" class="btn-outline">Request a quote</a>
       </div>
     </section>
 
