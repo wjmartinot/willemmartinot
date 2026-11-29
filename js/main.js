@@ -1135,6 +1135,20 @@
   const lightbox = document.getElementById("lightbox");
   if (lightbox) {
     const lightboxImg = lightbox.querySelector("img");
+    let lightboxFigure = lightbox.querySelector(".lightbox__figure");
+    let lightboxCaption = lightbox.querySelector(".lightbox__caption");
+    if (!lightboxFigure) {
+      lightboxFigure = document.createElement("figure");
+      lightboxFigure.className = "lightbox__figure";
+      lightboxImg.replaceWith(lightboxFigure);
+      lightboxFigure.appendChild(lightboxImg);
+    }
+    if (!lightboxCaption) {
+      lightboxCaption = document.createElement("figcaption");
+      lightboxCaption.className = "lightbox__caption";
+      lightboxFigure.appendChild(lightboxCaption);
+    }
+
     const items = document.querySelectorAll(".event-grid__item img, .portrait-grid__item img, .portrait-pair__item img, .corporate-grid__item img, .fashion-masonry__item img");
     let current = 0;
 
@@ -1155,15 +1169,31 @@
       return (img.currentSrc || img.src).replace(/\/(800|1200)\//, "/1920/");
     }
 
+    function getLightboxCaption(img) {
+      const item = img.closest(
+        ".portrait-grid__item, .portrait-pair__item, .event-grid__item, .corporate-grid__item, .fashion-masonry__item"
+      );
+      if (!item) return "";
+      const caption = item.querySelector(
+        ".portrait-grid__caption, .portrait-pair__caption, .event-grid__caption, .corporate-grid__caption, figcaption"
+      );
+      return caption ? caption.textContent.trim() : "";
+    }
+
     function showLightboxImage(img) {
       lightboxImg.src = getLightboxSrc(img);
       lightboxImg.alt = img.alt;
+      const caption = getLightboxCaption(img);
+      lightboxCaption.textContent = caption;
+      lightboxCaption.hidden = !caption;
     }
 
     function closeLightbox() {
       lightbox.classList.remove("active");
       lightboxImg.removeAttribute("src");
       lightboxImg.alt = "";
+      lightboxCaption.textContent = "";
+      lightboxCaption.hidden = true;
     }
 
     items.forEach((img, i) => {
