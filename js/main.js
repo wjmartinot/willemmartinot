@@ -975,9 +975,9 @@
         if (collapseAfter > 0) {
           const preferredTop = [
             "Fortus",
-            "Marit Buddenbaum",
+            "Duits Nederlandse Handelskamer",
             "Travel Associates AU",
-            "Jerril Strijdhaftig",
+            "Nationale Nederlanden",
           ];
           const byAuthor = new Map(reviews.map((review) => [review.author, review]));
           const top = preferredTop.map((name) => byAuthor.get(name)).filter(Boolean);

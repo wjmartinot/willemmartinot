@@ -4567,3 +4567,108 @@ body:has(.hero-section--portrait-pair) .content-section h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Homepage SEO copy blocks --- */
+.home-seo {
+  padding: clamp(48px, 7vw, 72px) 0;
+}
+
+.home-seo--lead {
+  padding-top: clamp(36px, 5vw, 56px);
+  padding-bottom: clamp(36px, 5vw, 56px);
+}
+
+.home-seo__measure {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.home-seo__measure h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0 0 1rem;
+  text-align: left;
+}
+
+.home-seo__measure p {
+  margin: 0 0 1rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--color-text);
+}
+
+.home-seo__measure p:last-child {
+  margin-bottom: 0;
+}
+
+.home-seo__measure a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.home-seo__measure a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.home-seo--editorial {
+  background: #fafafa;
+  border-top: 1px solid #eeeeee;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.home-seo--editorial .container {
+  max-width: 1400px;
+}
+
+.home-seo--editorial > .container > h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.home-seo__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.home-seo__col h3 {
+  font-family: var(--font-jost);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+  line-height: 1.3;
+}
+
+.home-seo__col p {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.02rem);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.home-seo__col a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+.home-seo__col a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 768px) {
+  .home-seo__columns {
+    grid-template-columns: 1fr;
+  }
+}
