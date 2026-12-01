@@ -4672,3 +4672,142 @@ body:has(.hero-section--portrait-pair) .content-section h2 {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Cookie consent banner --- */
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  width: 100%;
+  background: #1a1a1a;
+  color: #f5f5f5;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.22);
+  padding: 0.85rem 1.25rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+}
+
+.cookie-banner[hidden] {
+  display: none !important;
+}
+
+.cookie-banner__inner {
+  max-width: var(--container-max, 1120px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cookie-banner__copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.cookie-banner__title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.cookie-banner__text {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cookie-banner__text a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.cookie-banner__btn {
+  appearance: none;
+  border-radius: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  min-height: 36px;
+  border: 1px solid #fff;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cookie-banner__btn--ghost {
+  background: transparent;
+  color: #fff;
+}
+
+.cookie-banner__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cookie-banner__btn--solid {
+  background: #fff;
+  color: #1a1a1a;
+  border-color: #fff;
+}
+
+.cookie-banner__btn--solid:hover {
+  background: #e8e8e8;
+}
+
+@media (max-width: 768px) {
+  .cookie-banner {
+    padding: 0.7rem 0.85rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cookie-banner__inner {
+    gap: 0.65rem;
+  }
+
+  .cookie-banner__title {
+    font-size: 0.8rem;
+  }
+
+  .cookie-banner__text {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .cookie-banner__actions {
+    width: 100%;
+  }
+
+  .cookie-banner__btn {
+    flex: 1 1 auto;
+    font-size: 0.65rem;
+    padding: 0.45rem 0.65rem;
+    min-height: 34px;
+  }
+
+  /* Keep pause control above the cookie strip */
+  html.has-cookie-banner .hero-slider__btn--pause {
+    bottom: calc(6.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Sticky mobile CTA sits above the cookie strip when both are visible */
+  html.has-cookie-banner body:has(.sticky-cta.is-visible) .sticky-cta {
+    bottom: 5.5rem;
+  }
+}
