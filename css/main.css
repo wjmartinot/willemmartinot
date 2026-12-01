@@ -437,6 +437,16 @@ p {
   pointer-events: none;
 }
 
+/* Invisible hit-area so the mouse can cross the gap to the submenu */
+.nav-dropdown__menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.55rem;
+  height: 0.55rem;
+}
+
 .nav-dropdown.is-open .nav-dropdown__menu {
   visibility: visible;
   opacity: 1;
@@ -742,6 +752,11 @@ p {
 .hero-section--fsisac.hero-section--short {
   --hero-pos: 32% 28%;
   --hero-pos-mobile: center 30%;
+}
+
+.hero-section--viking-ams.hero-section--short {
+  --hero-pos: center 8%;
+  --hero-pos-mobile: center 6%;
 }
 
 .hero-section--event-inhuren.hero-section--short {
@@ -4066,6 +4081,10 @@ body:has(.hero-section--portrait-pair) .content-section h2 {
     pointer-events: none;
     max-height: 0;
     overflow: hidden;
+  }
+
+  .nav-dropdown__menu::before {
+    content: none;
   }
 
   .nav-dropdown.is-open .nav-dropdown__menu {
