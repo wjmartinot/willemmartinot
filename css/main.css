@@ -4603,6 +4603,11 @@ body:has(.hero-section--portrait-pair) .content-section h2 {
   text-align: left;
 }
 
+.home-seo--centered .home-seo__measure {
+  max-width: 40em;
+  text-align: center;
+}
+
 .home-seo__measure h2 {
   font-family: var(--font-heading);
   font-weight: 700;
