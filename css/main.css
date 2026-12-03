@@ -1517,6 +1517,13 @@ body:has(.page-header--portrait-cta) .section.intro .container {
   line-height: 1.6;
 }
 
+.content-section .home-precision__lead {
+  max-width: 40em;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
 .content-section ul {
   margin: 0 0 0.75rem;
   padding: 0;
