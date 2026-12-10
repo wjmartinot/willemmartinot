@@ -758,6 +758,12 @@ p {
   .hero-slide img[data-src*="1N8A2360-fotograaf-den-haag"] {
     --hero-pos: 50% 14%;
   }
+
+  /* IEEE-spreker staat hoog in het kader; op een breed scherm meer van de bovenkant tonen */
+  .hero-slide img[src*="1N8A9689"],
+  .hero-slide img[data-src*="1N8A9689"] {
+    --hero-pos: center 18%;
+  }
 }
 
 .hero-section--portrait {

@@ -58,7 +58,7 @@ Alle tarieven zijn gepositioneerd in het professionele B2B-segment, inclusief vo
 * **LinkedIn Portret:** vanaf **€ 250,-**
 * **Zakelijk Portret:** vanaf **€ 450,-**
 * **Eventfotografie:** vanaf **€ 650,-**
-* **Bedrijfsfotografie (reportage op locatie):** vanaf **€ 750,-**
+* **Bedrijfsfotografie (reportage op locatie):** vanaf **€ 650,-**
 * **Meerdaagse congressen & grote producties:** Maatwerk pakketprijzen (inclusief dagelijkse pers-/social-highlights en optionele AI-gezichtsherkenning voor eventgalerijen).
 
 ## 6. Google Ads Strategie (Search-only)
