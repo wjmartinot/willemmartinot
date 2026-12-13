@@ -667,9 +667,9 @@ p {
   --hero-pos-mobile: 72% center;
 }
 
-.hero-slide img[src*="congres-fotograaf-rotterdam"]:not([src*="overzicht"]),
-.hero-slide img[src*="congres-fotograaf-amsterdam"]:not([src*="overzicht"]),
-.hero-slide img[src*="congres-fotograaf-den-haag-world-forum"]:not([src*="overzicht"]) {
+.hero-slide img[src*="congresfotograaf-rotterdam"]:not([src*="overzicht"]),
+.hero-slide img[src*="congresfotograaf-amsterdam"]:not([src*="overzicht"]),
+.hero-slide img[src*="congresfotograaf-den-haag-world-forum"]:not([src*="overzicht"]) {
   --hero-pos-mobile: 30% center;
 }
 
