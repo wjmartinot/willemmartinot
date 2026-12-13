@@ -574,8 +574,81 @@
   initStaticReviewCollapse();
   initStaticReviewTextToggles();
   initPortraitCaptions();
+  initLatestBlogPosts();
   initScrollReveal();
   initCloudflareAnalytics();
+
+  function initLatestBlogPosts() {
+    const months = {
+      januari: 0, februari: 1, maart: 2, april: 3, mei: 4, juni: 5,
+      juli: 6, augustus: 7, september: 8, oktober: 9, november: 10, december: 11,
+      january: 0, february: 1, march: 2, may: 4, june: 5, july: 6, august: 7, october: 9
+    };
+
+    function parseBlogDate(text) {
+      const parts = String(text || "").trim().toLowerCase().split(/\s+/);
+      if (parts.length < 3) return 0;
+      const day = parseInt(parts[0], 10);
+      const month = months[parts[1]];
+      const year = parseInt(parts[2], 10);
+      if (!day || month == null || !year) return 0;
+      return Date.UTC(year, month, day);
+    }
+
+    document.querySelectorAll(".blog-grid[data-latest-from]").forEach((grid) => {
+      const source = grid.getAttribute("data-latest-from");
+      const moreLabel = grid.getAttribute("data-latest-more") || "Lees meer →";
+      if (!source) return;
+
+      fetch(source, { credentials: "same-origin" })
+        .then((res) => (res.ok ? res.text() : Promise.reject()))
+        .then((html) => {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const cards = Array.from(doc.querySelectorAll(".blog-grid .blog-card"))
+            .map((card) => ({
+              card,
+              time: parseBlogDate(card.querySelector(".blog-card__date")?.textContent)
+            }))
+            .filter((item) => item.time)
+            .sort((a, b) => b.time - a.time)
+            .slice(0, 3);
+          if (cards.length < 3) return;
+
+          const fragment = document.createDocumentFragment();
+          cards.forEach(({ card }) => {
+            const link = card.querySelector("a.blog-card__link");
+            const img = card.querySelector("img");
+            const date = card.querySelector(".blog-card__date");
+            const title = card.querySelector("h2, h3");
+            if (!link || !img || !date || !title) return;
+
+            const article = document.createElement("article");
+            article.className = "blog-card";
+            const anchor = document.createElement("a");
+            anchor.className = "blog-card__link";
+            anchor.href = link.getAttribute("href");
+            img.setAttribute("sizes", "(max-width: 768px) 100vw, 33vw");
+            anchor.appendChild(img);
+            const dateEl = document.createElement("p");
+            dateEl.className = "blog-card__date";
+            dateEl.textContent = date.textContent.trim();
+            anchor.appendChild(dateEl);
+            const heading = document.createElement("h3");
+            heading.textContent = title.textContent.trim();
+            anchor.appendChild(heading);
+            const more = document.createElement("span");
+            more.className = "text-link";
+            more.textContent = moreLabel;
+            anchor.appendChild(more);
+            article.appendChild(anchor);
+            fragment.appendChild(article);
+          });
+
+          if (fragment.childElementCount === 3) grid.replaceChildren(fragment);
+        })
+        .catch(() => {});
+    });
+  }
 
   function initScrollReveal() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

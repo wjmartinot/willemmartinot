@@ -4788,7 +4788,7 @@ body:has(.hero-section--portrait-pair) .content-section h2 {
 
 .home-seo__col p {
   margin: 0;
-  font-size: clamp(0.95rem, 1.5vw, 1.02rem);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
   line-height: 1.65;
   color: var(--color-text-secondary);
 }
