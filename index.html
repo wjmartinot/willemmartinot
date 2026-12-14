@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -30,7 +38,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
-  <title>Zakelijk fotograaf Den Haag | Portret en bedrijfsfotografie – Willem Martinot</title>
+  <title>Zakelijk fotograaf Den Haag | Willem Martinot</title>
   <meta name="description" content="Zakelijk fotograaf in Den Haag voor portret, fotoshoot en reportage. Geen reiskosten in de Randstad, vrijblijvende offerte.">
   <meta name="description:extended" content="Willem Martinot is een zakelijk fotograaf in Den Haag met meer dan 25 jaar ervaring. Hij fotografeert corporate events, congressen, zakelijke portretten en LinkedIn-profielfoto's voor multinationals, ambassades en culturele organisaties in de Randstad. Klanten zijn onder andere North Sea Jazz, DP World, Yamaha, Douwe Egberts en FS-ISAC.">
   <link rel="canonical" href="https://www.willemmartinot.nl/">
@@ -42,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:url" content="https://www.willemmartinot.nl/">
-  <meta property="og:title" content="Zakelijk fotograaf Den Haag | Portret en bedrijfsfotografie – Willem Martinot">
+  <meta property="og:title" content="Zakelijk fotograaf Den Haag | Willem Martinot">
   <meta property="og:description" content="Zakelijk fotograaf in Den Haag voor een zakelijk portret of zakelijke fotoshoot. Bedrijfsfotograaf en fotograaf voor bedrijven in de Randstad.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/site/schema/localbusiness-event-16x9.jpg">
   <meta property="og:image:width" content="1200">
@@ -51,7 +59,7 @@
   <meta property="og:image:alt" content="Eventfotograaf Den Haag — plenaire zaal tijdens zakelijk congres">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.willemmartinot.nl/images/site/schema/localbusiness-event-16x9.jpg">
-  <meta name="twitter:title" content="Zakelijk fotograaf Den Haag | Portret en bedrijfsfotografie – Willem Martinot">
+  <meta name="twitter:title" content="Zakelijk fotograaf Den Haag | Willem Martinot">
   <meta name="twitter:description" content="Zakelijk fotograaf in Den Haag voor een zakelijk portret of zakelijke fotoshoot. Bedrijfsfotograaf en fotograaf voor bedrijven in de Randstad.">
   <link rel="preload" as="image" href="/images/homepage/hero/1N8A1690-fotograaf-den-haag-1200.jpg" imagesrcset="/images/homepage/hero/1N8A1690-fotograaf-den-haag-800.jpg 800w, /images/homepage/hero/1N8A1690-fotograaf-den-haag-1200.jpg 1200w, /images/homepage/hero/1N8A1690-fotograaf-den-haag-1920.jpg 1920w, /images/homepage/hero/1N8A1690-fotograaf-den-haag-2560.jpg 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
@@ -496,7 +504,7 @@
       <div class="container">
         <p class="label clients__label" id="clients-heading">Klanten</p>
         <picture>
-          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.png">
+          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.jpg">
           <img src="/images/site/clients-strip.png" alt="Klanten: Ministerie van Justitie en Veiligheid, NN, Mojo, BTG, North Sea Jazz, FS-ISAC, Gemeente Den Haag, TU Delft, Douwe Egberts, Hotelschool The Hague, AHK, Schippers Architecten" loading="lazy" width="1024" height="61">
         </picture>
       </div>
@@ -835,7 +843,7 @@
 
   <footer class="footer" id="footer-placeholder" role="contentinfo"></footer>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=home-latest-blog1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -30,8 +38,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
-  <title>Eventfotograaf Den Haag | Congres- &amp; Zakelijke Eventfotografie – Willem Martinot</title>
-  <meta name="description" content="Eventfotograaf in Den Haag voor congressen, seminars, diplomatieke bijeenkomsten en zakelijke events. O.a. World Forum, TU Delft en ambassades. Snelle persselectie. Vraag direct een offerte aan.">
+  <title>Eventfotograaf Den Haag | Congres &amp; events</title>
+  <meta name="description" content="Eventfotograaf in Den Haag voor congressen, seminars en zakelijke events. O.a. World Forum en ambassades. Snelle persselectie. Vraag een offerte aan.">
   <link rel="canonical" href="https://www.willemmartinot.nl/event-fotograaf-den-haag/">
   <link rel="alternate" hreflang="nl" href="https://www.willemmartinot.nl/event-fotograaf-den-haag/">
   <link rel="alternate" hreflang="en" href="https://www.willemmartinot.nl/en/event-photographer-the-hague/">
@@ -40,8 +48,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:url" content="https://www.willemmartinot.nl/event-fotograaf-den-haag/">
-  <meta property="og:title" content="Eventfotograaf Den Haag | Congres- &amp; Zakelijke Eventfotografie – Willem Martinot">
-  <meta property="og:description" content="Eventfotograaf in Den Haag voor congressen, seminars, diplomatieke bijeenkomsten en zakelijke events. O.a. World Forum, TU Delft en ambassades. Snelle persselectie. Vraag direct een offerte aan.">
+  <meta property="og:title" content="Eventfotograaf Den Haag | Congres &amp; events">
+  <meta property="og:description" content="Eventfotograaf in Den Haag voor congressen, seminars en zakelijke events. O.a. World Forum en ambassades. Snelle persselectie. Vraag een offerte aan.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/site/schema/localbusiness-event-16x9.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="675">
@@ -49,8 +57,8 @@
   <meta property="og:image:alt" content="Eventfotograaf Den Haag — plenaire CEO-panel tijdens zakelijk congres">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.willemmartinot.nl/images/site/schema/localbusiness-event-16x9.jpg">
-  <meta name="twitter:title" content="Eventfotograaf Den Haag | Congres- &amp; Zakelijke Eventfotografie – Willem Martinot">
-  <meta name="twitter:description" content="Eventfotograaf in Den Haag voor congressen, seminars, diplomatieke bijeenkomsten en zakelijke events. O.a. World Forum, TU Delft en ambassades. Snelle persselectie. Vraag direct een offerte aan.">
+  <meta name="twitter:title" content="Eventfotograaf Den Haag | Congres &amp; events">
+  <meta name="twitter:description" content="Eventfotograaf in Den Haag voor congressen, seminars en zakelijke events. O.a. World Forum en ambassades. Snelle persselectie. Vraag een offerte aan.">
   <link rel="preload" as="image" href="/images/nl/1920/congresfotograaf-den-haag-world-forum-overzicht-hero.jpg" imagesrcset="/images/nl/800/congresfotograaf-den-haag-world-forum-overzicht-hero.jpg 800w, /images/nl/1200/congresfotograaf-den-haag-world-forum-overzicht-hero.jpg 1200w, /images/nl/1920/congresfotograaf-den-haag-world-forum-overzicht-hero.jpg 1920w, /images/nl/2560/congresfotograaf-den-haag-world-forum-overzicht-hero.jpg 2560w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
@@ -909,7 +917,7 @@
     <img alt="">
   </div>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=lightbox-caption1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

@@ -107,6 +107,7 @@
     bannerEl.querySelector("[data-cookie-accept]")?.addEventListener("click", () => {
       writeChoice("accepted");
       applyChoice("accepted");
+      if (typeof window.__wmLoadGtag === "function") window.__wmLoadGtag();
       hideBanner();
     });
     bannerEl.querySelector("[data-cookie-reject]")?.addEventListener("click", () => {
@@ -125,6 +126,9 @@
     const choice = readChoice();
     if (choice === "accepted" || choice === "rejected") {
       applyChoice(choice);
+      if (choice === "accepted" && typeof window.__wmLoadGtag === "function") {
+        window.__wmLoadGtag();
+      }
     } else {
       showBanner();
     }

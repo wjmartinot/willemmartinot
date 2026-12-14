@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -557,7 +565,7 @@
     <img alt="">
   </div>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=lightbox-caption1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -30,7 +38,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
-  <title>Corporate photographer Rotterdam | Portraits and business photography – Willem Martinot</title>
+  <title>Corporate photographer Rotterdam | Willem Martinot</title>
   <meta name="description" content="Corporate photographer in Rotterdam for portraits, a photoshoot and reportage. No travel costs in the Randstad. Request a quote.">
   <meta name="description:extended" content="Corporate photographer in Rotterdam for an executive portrait or a business photoshoot. Business photographer for companies across the Rijnmond.">
   <link rel="canonical" href="https://www.willemmartinot.nl/en/commercial-photographer-rotterdam/">
@@ -42,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:url" content="https://www.willemmartinot.nl/en/commercial-photographer-rotterdam/">
-  <meta property="og:title" content="Corporate photographer Rotterdam | Portraits and business photography – Willem Martinot">
+  <meta property="og:title" content="Corporate photographer Rotterdam | Willem Martinot">
   <meta property="og:description" content="Corporate photographer in Rotterdam for an executive portrait or a business photoshoot. Business photographer for companies across the Rijnmond.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/site/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,7 +58,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.willemmartinot.nl/images/site/og-image.jpg">
-  <meta name="twitter:title" content="Corporate photographer Rotterdam | Portraits and business photography – Willem Martinot">
+  <meta name="twitter:title" content="Corporate photographer Rotterdam | Willem Martinot">
   <meta name="twitter:description" content="Corporate photographer in Rotterdam for an executive portrait or a business photoshoot. Business photographer for companies across the Rijnmond.">
   <link rel="preload" as="image" href="/images/homepage/hero/zakelijk-fotograaf-rotterdam-1200.jpg" imagesrcset="/images/homepage/hero/zakelijk-fotograaf-rotterdam-800.jpg 800w, /images/homepage/hero/zakelijk-fotograaf-rotterdam-1200.jpg 1200w, /images/homepage/hero/zakelijk-fotograaf-rotterdam-1920.jpg 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
@@ -311,7 +319,7 @@
       <div class="container">
         <p class="label clients__label" id="clients-heading">Clients</p>
         <picture>
-          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.png">
+          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.jpg">
           <img src="/images/site/clients-strip.png" alt="Clients: Ministry of Justice and Security, NN, Mojo, BTG, North Sea Jazz, FS-ISAC, Municipality of The Hague, TU Delft, Douwe Egberts, Hotelschool The Hague, AHK, Schippers Architecten" loading="lazy" width="1024" height="61">
         </picture>
       </div>
@@ -635,7 +643,7 @@
 
   <footer class="footer" id="footer-placeholder" role="contentinfo"></footer>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=reviews-no-cta1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

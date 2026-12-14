@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -156,7 +164,7 @@
     <section class="content-section content-section--prose">
       <div class="content-blocks">
         <article class="content-block">
-          <p class="content-block__intro"><a href="https://www.winvent.nl" target="_blank" rel="noopener">Winvent</a> bouwt AI-systemen die terugkerend handwerk in bedrijven overnemen. <a href="https://www.plaatsr.nl" target="_blank" rel="noopener">Plaatsr</a>, een van de bureaus van Winvent, doet dat specifiek voor recruitment- en uitzendbureaus. Voor beide websites zocht het team foto's die laten zien wie er achter die systemen zit.</p>
+          <p class="content-block__intro"><a href="https://winvent.nl" target="_blank" rel="noopener">Winvent</a> bouwt AI-systemen die terugkerend handwerk in bedrijven overnemen. <a href="https://plaatsr.nl" target="_blank" rel="noopener">Plaatsr</a>, een van de bureaus van Winvent, doet dat specifiek voor recruitment- en uitzendbureaus. Voor beide websites zocht het team foto's die laten zien wie er achter die systemen zit.</p>
           <p class="blog-caption">Het team van Winvent en Plaatsr in het Beatrixkwartier, Den Haag.</p>
 
           <h2>De opdracht</h2>
@@ -243,7 +251,7 @@
           <p class="blog-caption">Gesprek aan tafel bij het raam, en samen aan het werk — werkbeelden voor winvent.nl.</p>
 
           <h2>Het resultaat</h2>
-          <p>Een set waarmee beide bedrijven jaren vooruit kunnen: headshots in dezelfde stijl voor het hele team, een teamfoto, en werkbeelden voor de rest van de site. Je ziet de foto's terug op <a href="https://www.winvent.nl" target="_blank" rel="noopener">winvent.nl</a> en <a href="https://www.plaatsr.nl" target="_blank" rel="noopener">plaatsr.nl</a>.</p>
+          <p>Een set waarmee beide bedrijven jaren vooruit kunnen: headshots in dezelfde stijl voor het hele team, een teamfoto, en werkbeelden voor de rest van de site. Je ziet de foto's terug op <a href="https://winvent.nl" target="_blank" rel="noopener">winvent.nl</a> en <a href="https://plaatsr.nl" target="_blank" rel="noopener">plaatsr.nl</a>.</p>
           <p class="content-block__closing">Ook headshots en werkfoto's voor je team? Bekijk <a href="/bedrijfsfotograaf-den-haag/">bedrijfsfotografie</a> of <a href="/portretfotograaf-den-haag/">portretfotografie</a>, of vraag een offerte aan.</p>
           <a href="/contact/" class="btn-outline">Vraag offerte aan</a>
           <a href="/blog-fotograaf-den-haag/" class="blog-back">← Terug naar blog</a>
@@ -254,7 +262,7 @@
 
   <footer class="footer" id="footer-placeholder" role="contentinfo"></footer>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=lightbox-caption1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

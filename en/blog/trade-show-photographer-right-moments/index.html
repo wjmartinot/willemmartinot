@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -31,21 +39,21 @@
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
   <title>Trade show photographer: right moments | Willem Martinot</title>
-  <meta name="description" content="How a trade show and corporate event photographer captures the right moments: preparation, panels, floor networking and booth photos you can use straight away.">
+  <meta name="description" content="How a trade show photographer captures the right moments: preparation, panels, floor networking and booth photos ready to use.">
   <link rel="canonical" href="https://www.willemmartinot.nl/en/blog/trade-show-photographer-right-moments/">
   <link rel="alternate" hreflang="nl" href="https://www.willemmartinot.nl/blog-fotograaf-den-haag/beursfotograaf-juiste-momenten/">
   <link rel="alternate" hreflang="en" href="https://www.willemmartinot.nl/en/blog/trade-show-photographer-right-moments/">
   <link rel="alternate" hreflang="x-default" href="https://www.willemmartinot.nl/blog-fotograaf-den-haag/beursfotograaf-juiste-momenten/">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:title" content="Trade show photographer: right moments | Willem Martinot">
-  <meta property="og:description" content="How a trade show and corporate event photographer captures the right moments: preparation, panels, floor networking and booth photos you can use straight away.">
+  <meta property="og:description" content="How a trade show photographer captures the right moments: preparation, panels, floor networking and booth photos ready to use.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/en/1200/8Q2A0650-trade-show-photographer-ferma-forum-ceo-panel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="847">
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Trade show photographer: right moments | Willem Martinot">
-  <meta name="twitter:description" content="How a trade show and corporate event photographer captures the right moments: preparation, panels, floor networking and booth photos you can use straight away.">
+  <meta name="twitter:description" content="How a trade show photographer captures the right moments: preparation, panels, floor networking and booth photos ready to use.">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
   <script type="application/ld+json">
@@ -266,7 +274,7 @@
 
   <footer class="footer" id="footer-placeholder" role="contentinfo"></footer>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=lightbox-caption1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

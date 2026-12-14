@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -30,7 +38,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
-  <title>Zakelijk fotograaf Amsterdam | Portret en bedrijfsfotografie – Willem Martinot</title>
+  <title>Zakelijk fotograaf Amsterdam | Willem Martinot</title>
   <meta name="description" content="Zakelijk fotograaf in Amsterdam voor portret, fotoshoot en reportage. Geen reiskosten in de Randstad, vrijblijvende offerte.">
   <meta name="description:extended" content="Zakelijk fotograaf in Amsterdam voor een zakelijk portret of zakelijke fotoshoot. Bedrijfsfotograaf en fotograaf voor bedrijven in de Metropoolregio.">
   <link rel="canonical" href="https://www.willemmartinot.nl/fotograaf-amsterdam/">
@@ -42,7 +50,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:url" content="https://www.willemmartinot.nl/fotograaf-amsterdam/">
-  <meta property="og:title" content="Zakelijk fotograaf Amsterdam | Portret en bedrijfsfotografie – Willem Martinot">
+  <meta property="og:title" content="Zakelijk fotograaf Amsterdam | Willem Martinot">
   <meta property="og:description" content="Zakelijk fotograaf in Amsterdam voor een zakelijk portret of zakelijke fotoshoot. Bedrijfsfotograaf en fotograaf voor bedrijven in de Metropoolregio.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/site/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -50,7 +58,7 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.willemmartinot.nl/images/site/og-image.jpg">
-  <meta name="twitter:title" content="Zakelijk fotograaf Amsterdam | Portret en bedrijfsfotografie – Willem Martinot">
+  <meta name="twitter:title" content="Zakelijk fotograaf Amsterdam | Willem Martinot">
   <meta name="twitter:description" content="Zakelijk fotograaf in Amsterdam voor een zakelijk portret of zakelijke fotoshoot. Bedrijfsfotograaf en fotograaf voor bedrijven in de Metropoolregio.">
   <link rel="preload" as="image" href="/images/homepage/hero/zakelijk-fotograaf-amsterdam-1200.jpg" imagesrcset="/images/homepage/hero/zakelijk-fotograaf-amsterdam-800.jpg 800w, /images/homepage/hero/zakelijk-fotograaf-amsterdam-1200.jpg 1200w, /images/homepage/hero/zakelijk-fotograaf-amsterdam-1920.jpg 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
@@ -311,7 +319,7 @@
       <div class="container">
         <p class="label clients__label" id="clients-heading">Klanten</p>
         <picture>
-          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.png">
+          <source media="(max-width: 768px)" srcset="/images/site/clients-strip-mobile.jpg">
           <img src="/images/site/clients-strip.png" alt="Klanten: Ministerie van Justitie en Veiligheid, NN, Mojo, BTG, North Sea Jazz, FS-ISAC, Gemeente Den Haag, TU Delft, Douwe Egberts, Hotelschool The Hague, AHK, Schippers Architecten" loading="lazy" width="1024" height="61">
         </picture>
       </div>
@@ -635,7 +643,7 @@
 
   <footer class="footer" id="footer-placeholder" role="contentinfo"></footer>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=reviews-no-cta1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

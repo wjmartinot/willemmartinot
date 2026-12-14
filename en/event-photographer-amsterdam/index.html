@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <!-- GOOGLE_TAG_GTAG_HIER -->
-<!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) — load only after cookie consent accept (mobile TBT) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -16,13 +16,21 @@
         analytics_storage: granted ? 'granted' : 'denied',
         wait_for_update: 500
       });
+      window.__wmLoadGtag = function () {
+        if (window.__wmGtagLoaded) return;
+        window.__wmGtagLoaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ';
+        s.onload = function () {
+          gtag('js', new Date());
+          gtag('config', 'G-VLGVQ0N4NZ');
+          gtag('config', 'AW-1064034871');
+        };
+        document.head.appendChild(s);
+      };
+      if (granted) window.__wmLoadGtag();
     })();
-  </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VLGVQ0N4NZ"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-VLGVQ0N4NZ');
-    gtag('config', 'AW-1064034871');
   </script>
 
   <meta charset="UTF-8">
@@ -30,8 +38,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/images/site/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/images/site/apple-touch-icon.png">
-  <title>Event Photographer Amsterdam | Conference &amp; Corporate Event Photography – Willem Martinot</title>
-  <meta name="description" content="Event photographer in Amsterdam for conferences, seminars, networking events and corporate gatherings on the Zuidas, at RAI Amsterdam and in the city centre. Fast press selection. Request a quote.">
+  <title>Event Photographer Amsterdam | Conferences</title>
+  <meta name="description" content="Event photographer Amsterdam for conferences, seminars and corporate events on the Zuidas, at RAI and in the city. Fast press selects. Request a quote.">
   <link rel="canonical" href="https://www.willemmartinot.nl/en/event-photographer-amsterdam/">
   <link rel="alternate" hreflang="nl" href="https://www.willemmartinot.nl/eventfotograaf-amsterdam/">
   <link rel="alternate" hreflang="en" href="https://www.willemmartinot.nl/en/event-photographer-amsterdam/">
@@ -40,8 +48,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Willem Martinot Fotografie">
   <meta property="og:url" content="https://www.willemmartinot.nl/en/event-photographer-amsterdam/">
-  <meta property="og:title" content="Event Photographer Amsterdam | Conference &amp; Corporate Event Photography – Willem Martinot">
-  <meta property="og:description" content="Event photographer in Amsterdam for conferences, seminars, networking events and corporate gatherings on the Zuidas, at RAI Amsterdam and in the city centre. Fast press selection. Request a quote.">
+  <meta property="og:title" content="Event Photographer Amsterdam | Conferences">
+  <meta property="og:description" content="Event photographer Amsterdam for conferences, seminars and corporate events on the Zuidas, at RAI and in the city. Fast press selects. Request a quote.">
   <meta property="og:image" content="https://www.willemmartinot.nl/images/en/1200/8Q2A0650-event-photographer-amsterdam-trade-show-ceo-panel.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="847">
@@ -49,8 +57,8 @@
   <meta property="og:image:alt" content="Plenary CEO panel on the trade show floor in Amsterdam — event photographer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.willemmartinot.nl/images/en/1200/8Q2A0650-event-photographer-amsterdam-trade-show-ceo-panel.jpg">
-  <meta name="twitter:title" content="Event Photographer Amsterdam | Conference &amp; Corporate Event Photography – Willem Martinot">
-  <meta name="twitter:description" content="Event photographer in Amsterdam for conferences, seminars, networking events and corporate gatherings on the Zuidas, at RAI Amsterdam and in the city centre. Fast press selection. Request a quote.">
+  <meta name="twitter:title" content="Event Photographer Amsterdam | Conferences">
+  <meta name="twitter:description" content="Event photographer Amsterdam for conferences, seminars and corporate events on the Zuidas, at RAI and in the city. Fast press selects. Request a quote.">
   <link rel="preload" as="image" href="/images/en/1920/AERO-3711-event-photographer-amsterdam-hero.jpg" imagesrcset="/images/en/800/AERO-3711-event-photographer-amsterdam-hero.jpg 800w, /images/en/1200/AERO-3711-event-photographer-amsterdam-hero.jpg 1200w, /images/en/1920/AERO-3711-event-photographer-amsterdam-hero.jpg 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="font" href="/fonts/Bozon-Black.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/main.css">
@@ -940,7 +948,7 @@
     <img alt="">
   </div>
 
-  <script src="/js/consent.js?v=cookie4"></script>
-  <script src="/js/main.js?v=lightbox-caption1"></script>
+  <script src="/js/consent.js?v=cookie5"></script>
+  <script src="/js/main.js?v=mobile-tbt1"></script>
 </body>
 </html>

@@ -1028,6 +1028,7 @@
       });
     }
 
+    function loadReviews() {
     fetch("/data/google-reviews.json")
       .then((response) => {
         if (!response.ok) throw new Error("Reviews fetch failed");
@@ -1068,6 +1069,22 @@
         syncCardHeights();
       })
       .catch(() => {});
+    }
+
+    // Defer network + DOM work until the reviews section is near the viewport (helps mobile TBT).
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          io.disconnect();
+          loadReviews();
+        },
+        { rootMargin: "200px 0px" }
+      );
+      io.observe(section);
+    } else {
+      loadReviews();
+    }
   }
 
   function initPortraitCaptions() {
@@ -1171,7 +1188,7 @@
     }
 
     window.addEventListener("scroll", updateStickyCta, { passive: true });
-    updateStickyCta();
+    // Don't force layout on first paint (mobile TBT); wait for first scroll.
   }
 
   // Event grid: show/hide extra photos (desktop + mobile)
